@@ -1213,6 +1213,9 @@
   <div class="corpus-filters" id="corpus-filters">
     <span class="corpus-chip" data-corpus="pentateuch" onclick="toggleCorpusFilter(this)">Pentateuch</span>
     <span class="corpus-chip" data-corpus="histories" onclick="toggleCorpusFilter(this)">Histories</span>
+    <span class="corpus-chip" data-corpus="wisdom" onclick="toggleCorpusFilter(this)">Wisdom</span>
+    <span class="corpus-chip" data-corpus="major prophets" onclick="toggleCorpusFilter(this)">Major Prophets</span>
+    <span class="corpus-chip" data-corpus="minor prophets" onclick="toggleCorpusFilter(this)">Minor Prophets</span>
   </div>
   <div class="lemma-info" id="lemma-info"></div>
   <div class="search-body">
@@ -1289,7 +1292,7 @@
     <p>Greek/English layer toggles live in the layer bar at the top of the screen, not in this Settings panel.</p>
 
     <h2>About</h2>
-    <p><strong>Greek text &amp; segmentation:</strong> derived from the <em>UD_Ancient_Greek-PTNK</em> dependency treebank of the Septuagint Pentateuch &amp; historical books, the only published dependency treebank of LXX Greek. The treebank covers Genesis and Ruth in full; additional books will be added as their substrate becomes available.</p>
+    <p><strong>Greek text &amp; segmentation:</strong> Greek text from CenterBLC's Text-Fabric edition of Rahlfs' Septuagint (1935). Segmentation has two sources: for Genesis and Ruth, the <em>UD_Ancient_Greek-PTNK</em> dependency treebank provides gold-standard hand-annotated colometric structure. For Exodus through Malachi, segmentation is derived by projecting Hebrew clause-atom boundaries from the BHSA treebank through the CATSS Hebrew/Greek parallel alignment onto the Greek text — a substrate-projection method that yields a v1 colometric baseline pending future refinement.</p>
     <p><strong>English:</strong> Sir Lancelot C. L. Brenton's <em>The Septuagint with Apocrypha: Greek and English</em> (London: Bagster, 1844) &mdash; the standard public-domain English translation of the Septuagint.</p>
     <p><strong>Method:</strong> ATUs derived from Greek grammatical structure using syntax-tree analysis of the <em>UD_Ancient_Greek-PTNK</em> dependency treebank, following the scholarly tradition of colometric formatting for oral delivery.</p>
     <p>For more information, see the <a href="https://github.com/bibleman-stan/readers-lxx" target="_blank">project on GitHub</a>.</p>
@@ -2970,8 +2973,11 @@ function updateFloatNav() {
 // --- Landing page ---
 
 const BOOK_SECTIONS = [
-  { label: 'Pentateuch', keys: ['genesis'] },
-  { label: 'Histories',  keys: ['ruth'] },
+  { label: 'Pentateuch',     keys: ['genesis', 'exodus', 'leviticus', 'numbers', 'deuteronomy'] },
+  { label: 'Histories',      keys: ['joshua', 'judges', 'ruth', '1samuel', '2samuel', '1kings', '2kings', '1chronicles', '2chronicles', 'ezra', 'nehemiah', 'esther'] },
+  { label: 'Wisdom',         keys: ['job', 'psalms', 'proverbs', 'ecclesiastes', 'songofsongs'] },
+  { label: 'Major Prophets', keys: ['isaiah', 'jeremiah', 'lamentations', 'ezekiel', 'daniel'] },
+  { label: 'Minor Prophets', keys: ['hosea', 'joel', 'amos', 'obadiah', 'jonah', 'micah', 'nahum', 'habakkuk', 'zephaniah', 'haggai', 'zechariah', 'malachi'] },
 ];
 
 let landingExpanded = null;
