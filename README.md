@@ -7,7 +7,7 @@ Unit) colometry program. **Operated by the unified orchestrator-Claude at `C:\Us
 
 Per the program's hard-won lesson (the BoFM over-merge ordeal, 2026-05-27): **do not draw a
 single ATU boundary until the textual fabric reaches a parity threshold.** Fabric first;
-superstructure second. See `~/repos/atu-method/docs/substrate.md` when written.
+superstructure second. See `~/repos/atu-method/docs/03-implementation/substrate.md` when written.
 
 LXX is the **thinnest-syntax** of the four+ corpora (no BHSA-equivalent). Its unique asset:
 CATSS word-aligns LXX↔BHS, so BHSA syntax can be **projected** onto the Greek for Hebrew-source
