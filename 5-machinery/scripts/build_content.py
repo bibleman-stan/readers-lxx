@@ -2,7 +2,7 @@
 """build_content.py - Emit the LXX v1.5 Greek ATU text-files AND the
 Brenton (1844) English verse-layer text-files that feed build_books.py.
 
-Greek source  : the v1.5 mechanical ATU generator (scripts/lxx_generate.py)
+Greek source  : the v1.5 mechanical ATU generator (5-machinery/scripts/lxx_generate.py)
                 over the gold UD_Ancient_Greek-PTNK Text-Fabric at data/tf/0.1.
                 Coverage = Genesis + Ruth (the only books in the PTNK gold).
 English source: Brenton's English Septuagint (1844, public domain), USFM
@@ -22,8 +22,8 @@ set.
 
 Usage:
   cd C:/Users/bibleman/repos/readers-lxx
-  PYTHONIOENCODING=utf-8 python scripts/build_content.py
-  PYTHONIOENCODING=utf-8 python scripts/build_content.py --book GEN
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/build_content.py
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/build_content.py --book GEN
 """
 import argparse
 import json
@@ -33,7 +33,22 @@ import sys
 from collections import defaultdict
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+def _find_repo_root():
+    """Repo root by MARKER, not by counting parents.
+
+    Counting encodes this file's depth in the tree, so moving the file silently
+    breaks it and no text-based check notices. Anchoring on .git survives any
+    move. Added 2026-08-10 after a reorg broke three different counted idioms.
+    """
+    from pathlib import Path as _P
+    _here = _P(__file__).resolve()
+    for _p in _here.parents:
+        if (_p / ".git").exists():
+            return _p
+    return _here.parent
+
+
+REPO_ROOT = _find_repo_root()
 GRK_DIR = os.path.join(REPO_ROOT, "data", "text-files", "v1.5", "grk")
 ENG_DIR = os.path.join(REPO_ROOT, "data", "text-files", "v1.5", "eng-brenton")
 BRENTON_DIR = os.path.join(REPO_ROOT, "private", "brenton")
@@ -311,7 +326,7 @@ def main():
     with open(os.path.join(REPO_ROOT, "research", "brenton-coverage.json"),
               "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
-    print("\nWrote research/brenton-coverage.json")
+    print("\nWrote 2-evidence/brenton-coverage.json")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LXX-native ATU generator: ports readers-vulgate/scripts/vulgate_generate.py
+"""LXX-native ATU generator: ports readers-vulgate/5-machinery/scripts/vulgate_generate.py
 onto the gold UD_Ancient_Greek-PTNK Text-Fabric at data/tf/0.1.
 
 The UD architecture and the binding rules are UD-GENERAL and carried over
@@ -27,8 +27,8 @@ This is a FIRST-PASS measurement draft. Not deployed, not committed.
 
 Usage:
   cd C:/Users/bibleman/repos/readers-lxx
-  PYTHONIOENCODING=utf-8 python scripts/lxx_generate.py GEN 1
-  PYTHONIOENCODING=utf-8 python scripts/lxx_generate.py RUTH 1
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/lxx_generate.py GEN 1
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/lxx_generate.py RUTH 1
 """
 import sys
 from tf.fabric import Fabric

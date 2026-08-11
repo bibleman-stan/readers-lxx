@@ -2,7 +2,7 @@
 """Build the LXX-Greek Text-Fabric from the gold UD_Ancient_Greek-PTNK CoNLL-U
 treebank (Genesis + Ruth — the only hand-corrected LXX syntax that exists).
 
-Ported from readers-vulgate/scripts/build_tf.py (the gold UD_Latin-PROIEL
+Ported from readers-vulgate/5-machinery/scripts/build_tf.py (the gold UD_Latin-PROIEL
 converter). Same node/feature scheme so the cross-corpus upos/udrel layer stays
 harmonized across Tanakh/GNT/Vulgate/LXX.
 
@@ -53,7 +53,22 @@ sys.stdout.reconfigure(encoding="utf-8")
 from tf.convert.walker import CV
 from tf.fabric import Fabric
 
-REPO = Path(__file__).resolve().parent.parent
+def _find_repo_root():
+    """Repo root by MARKER, not by counting parents.
+
+    Counting encodes this file's depth in the tree, so moving the file silently
+    breaks it and no text-based check notices. Anchoring on .git survives any
+    move. Added 2026-08-10 after a reorg broke three different counted idioms.
+    """
+    from pathlib import Path as _P
+    _here = _P(__file__).resolve()
+    for _p in _here.parents:
+        if (_p / ".git").exists():
+            return _p
+    return _here.parent
+
+
+REPO = _find_repo_root()
 CONLLU_DIR = REPO / "private" / "substrate" / "ud-ptnk" / "not-to-release" / "ready"
 TF_DIR = REPO / "data" / "tf"
 VERSION = "0.1"
@@ -271,7 +286,7 @@ GENERIC_META = dict(
         "cross-corpus layer (sibling of readers-vulgate v0.1)."
     ),
     source="UD_Ancient_Greek-PTNK (gold hand-corrected LXX syntax + morphology)",
-    writtenBy="readers-lxx/scripts/build_tf.py",
+    writtenBy="readers-lxx/5-machinery/scripts/build_tf.py",
 )
 
 OTEXT = {

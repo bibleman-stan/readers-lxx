@@ -9,14 +9,14 @@ Each .line span contains a .grk span (Greek) and a .en span (Brenton English),
 enabling Greek / English / Both display modes in the web app, and a bilingual
 search index that matches either layer.
 
-Ported from readers-vulgate/scripts/build_books.py. The Vulgate-specific
+Ported from readers-vulgate/5-machinery/scripts/build_books.py. The Vulgate-specific
 DR coverage hand-merging is not needed; the LXX build uses verse-level
 Brenton placement (first ATU line gets the whole Brenton verse, the rest
 get blank English).
 
 Usage:
-    py -3 scripts/build_books.py              # build all books
-    py -3 scripts/build_books.py --book genesis
+    py -3 5-machinery/scripts/build_books.py              # build all books
+    py -3 5-machinery/scripts/build_books.py --book genesis
 """
 
 import argparse
@@ -26,8 +26,23 @@ import os
 import re
 from collections import defaultdict
 
+def _find_repo_root():
+    """Repo root by MARKER, not by counting parents.
+
+    Counting encodes this file's depth in the tree, so moving the file silently
+    breaks it and no text-based check notices. Anchoring on .git survives any
+    move. Added 2026-08-10 after a reorg broke three different counted idioms.
+    """
+    from pathlib import Path as _P
+    _here = _P(__file__).resolve()
+    for _p in _here.parents:
+        if (_p / ".git").exists():
+            return _p
+    return _here.parent
+
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+REPO_ROOT = _find_repo_root()
 GRK_DIR = os.path.join(REPO_ROOT, "data", "text-files", "v1.5", "grk")
 INPUT_DIR = GRK_DIR
 EN_DIR = os.path.join(REPO_ROOT, "data", "text-files", "v1.5", "eng-brenton")

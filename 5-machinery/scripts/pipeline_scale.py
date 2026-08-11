@@ -5,7 +5,7 @@ Reuses projection logic from pipeline.py (validated on Gen+Ruth). This script
 applies it to every Hebrew-source OT book (39 Protestant canon books) and
 writes per-chapter ATU partition files in the deployed-Tanakh format:
 
-  research/projection-v1/NN-bookname/bookname-CC.txt
+  2-evidence/projection-v1/NN-bookname/bookname-CC.txt
 
   1:1
   ATU line 1 text
@@ -55,7 +55,7 @@ _pl.VERSE_HEADER = re.compile(r'^([A-Za-z0-9/]+)\s+(\d+):(\d+)\s*$')
 
 SUBSTRATE_CATSS = 'C:/Users/bibleman/repos/readers-lxx/private/substrate/ccat-mirror/parallel/'
 
-OUT_ROOT = 'C:/Users/bibleman/repos/readers-lxx/research/projection-v1'
+OUT_ROOT = 'C:/Users/bibleman/repos/readers-lxx/2-evidence/projection-v1'
 
 # ---------------------------------------------------------------------------
 # Book table — 39 Protestant OT books

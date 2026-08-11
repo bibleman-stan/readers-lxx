@@ -13,7 +13,22 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 from tf.fabric import Fabric
 
-REPO = Path(__file__).resolve().parent.parent
+def _find_repo_root():
+    """Repo root by MARKER, not by counting parents.
+
+    Counting encodes this file's depth in the tree, so moving the file silently
+    breaks it and no text-based check notices. Anchoring on .git survives any
+    move. Added 2026-08-10 after a reorg broke three different counted idioms.
+    """
+    from pathlib import Path as _P
+    _here = _P(__file__).resolve()
+    for _p in _here.parents:
+        if (_p / ".git").exists():
+            return _p
+    return _here.parent
+
+
+REPO = _find_repo_root()
 CONLLU_DIR = REPO / "private" / "substrate" / "ud-ptnk" / "not-to-release" / "ready"
 CONLLU_FILES = [CONLLU_DIR / "genesis.conllu", CONLLU_DIR / "ruth.conllu"]
 TF_LOCATION = str(REPO / "data" / "tf")

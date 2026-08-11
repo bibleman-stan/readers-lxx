@@ -5,8 +5,8 @@ lines' word slots must equal the verse's source word-slot sequence exactly
 generator; no token may be dropped, duplicated, or reordered.
 
 Usage:
-  PYTHONIOENCODING=utf-8 python scripts/parity_check.py GEN 1
-  PYTHONIOENCODING=utf-8 python scripts/parity_check.py            # all GEN+RUTH
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/parity_check.py GEN 1
+  PYTHONIOENCODING=utf-8 python 5-machinery/scripts/parity_check.py            # all GEN+RUTH
 """
 import sys
 sys.stdout.reconfigure(encoding="utf-8")

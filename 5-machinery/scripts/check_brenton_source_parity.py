@@ -11,7 +11,7 @@ import sys
 
 REPO = "C:/Users/bibleman/repos/readers-lxx"
 os.chdir(REPO)
-sys.path.insert(0, os.path.join(REPO, "scripts"))
+sys.path.insert(0, os.path.join(REPO, "5-machinery/scripts"))
 import build_content as bc  # noqa: E402
 
 
