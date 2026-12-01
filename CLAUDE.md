@@ -37,7 +37,7 @@ reaches parity** (see `README.md` + `~/repos/atu-method/3-implementation/substra
 | cross-corpus method | `atu-method/00-start-here.md`, `atu-method/1-method/framework.md`, `atu-method/3-implementation/substrate.md` |
 | build | `5-machinery/scripts/build_books.py`; the live layer is `data/text-files/v1.5/` (+ Brenton English) |
 | deploy | GitHub Actions publishes only the paths in `.github/site-files.txt` (since 2026-11-30) |
-| projection staging output (untracked, regenerable) | `2-evidence/projection-v1/` |
+| projection provenance (README + stats) and the Genesis/Ruth projection kept as the comparison against gold — Exodus–Malachi was promoted to `data/text-files/v1.5/grk/` (2026-12-01) | `2-evidence/projection-v1/` |
 
 **No commit gate exists in this repo** — no pre-commit hook. The one validator, `validate_tf.py` (a Text-Fabric build check), runs only by hand.
 
