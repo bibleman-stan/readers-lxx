@@ -8,6 +8,7 @@ INDEX -- only catches drift from the PRIOR commit, not absolute correctness)."""
 import os
 import re
 import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = "C:/Users/bibleman/repos/readers-lxx"
 os.chdir(REPO)

@@ -4,6 +4,8 @@ A granularity_flag verse is one where Brenton is genuinely coarser than the Gree
 multiple Greek ATU lines but Brenton renders them as an undivided unit with no
 clean split point.
 """
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Multi-Greek-line verses and their split assessment
 cases = [

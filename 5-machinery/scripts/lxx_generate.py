@@ -32,6 +32,7 @@ Usage:
 """
 import sys
 from tf.fabric import Fabric
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 TF_LOCATION = "C:/Users/bibleman/repos/readers-lxx/data/tf"
 TF_MODULE = "0.1"

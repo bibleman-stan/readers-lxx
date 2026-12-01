@@ -3,6 +3,8 @@ Write aligned Brenton English for genesis-10 to the eng-brenton file.
 Format: ref line, one English span per Greek ATU line, blank line between verses, trailing newline.
 """
 import os
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Verse order matching the Greek ATU file
 verse_order = [

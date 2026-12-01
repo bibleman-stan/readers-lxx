@@ -1,4 +1,6 @@
 import re
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def normalize(text):
     return re.sub(r'[^a-z0-9]', '', text.lower())

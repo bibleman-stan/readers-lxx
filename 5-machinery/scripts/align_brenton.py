@@ -10,6 +10,7 @@ Output (stdout): JSON with keys:
 """
 
 import re, sys, json
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def parse_file(path):
     verses = {}

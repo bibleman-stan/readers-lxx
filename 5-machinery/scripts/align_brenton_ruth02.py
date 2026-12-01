@@ -3,6 +3,8 @@ Align Brenton English spans to Greek ATU lines for Ruth 2.
 Token-exact verification: concatenated spans must normalize to the original verse text.
 """
 import re
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def normalize(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())

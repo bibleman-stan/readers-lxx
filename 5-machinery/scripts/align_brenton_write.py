@@ -9,6 +9,7 @@ Usage:
 """
 
 import re, sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ENG_PATH = "C:/Users/bibleman/repos/readers-lxx/data/text-files/v1.5/eng-brenton/01-genesis/genesis-18.txt"
 GRK_PATH = "C:/Users/bibleman/repos/readers-lxx/data/text-files/v1.5/grk/01-genesis/genesis-18.txt"

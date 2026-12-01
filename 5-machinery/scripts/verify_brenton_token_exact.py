@@ -3,6 +3,8 @@ Verify token-exact alignment of Brenton English spans against original verse tex
 Usage: py -3 scripts/verify_brenton_token_exact.py
 """
 import re
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def normalize(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())

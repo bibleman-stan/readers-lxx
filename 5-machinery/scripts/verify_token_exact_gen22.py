@@ -1,5 +1,7 @@
 """Token-exact verification for genesis-22 Brenton alignment."""
 import re
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def normalize(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())

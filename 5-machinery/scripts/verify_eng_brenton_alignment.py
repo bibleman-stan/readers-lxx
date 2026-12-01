@@ -1,6 +1,7 @@
 """Verify token-exact alignment of eng-brenton spans against original Brenton verse texts."""
 import re
 import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def normalize(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
