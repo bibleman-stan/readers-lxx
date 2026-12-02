@@ -189,6 +189,26 @@ Protestant numbers. Differences:
   described above. We preserve the LXX numbers. No `proverbs-25.txt` through
   `proverbs-29.txt`; instead `proverbs-30.txt` through `proverbs-36.txt` (LXX positions).
 
+## Update 2026-12-02 — marker fix and label (atu-method decision m85)
+
+The five spot checks of the promotion gate below were run on 2026-12-02 (atu-method m70). Every word was right, but most breaks fell mid-phrase. Exodus 14, 2 Kings 5 and Jeremiah 38 read POOR, and Daniel 3:24–90 had defects. Full record: `atu-method/2-evidence/finding-lxx-projection-2026-12-02.md`.
+
+One cause was a bug. `tokenize_catss_lxx` / `tokenize_catss_mt` counted CATSS markers (`^`, `^^^`, `[36]`, `[..]`, digits) as words in 29% of verses, and `project_verse` hands out Greek words by count, so the breaks after a marker fell one word early. Both tokenizers now keep only tokens that hold a letter: a betacode letter on the Greek side, a Michigan-Claremont consonant on the Hebrew side, so `)$` "fire" is kept. `_calibrate_tokenizers()` asserts both poles.
+
+**Applied to 22 books only:** Exodus, Leviticus, Numbers, Deuteronomy, Joshua, Judges, 1–2 Samuel, 1–2 Kings, 1–2 Chronicles, Nehemiah, Esther, Job, Isaiah, Ezekiel, Hosea, Amos, Habakkuk, Zephaniah and Malachi. Those are the books whose share of lines ending on καί / δέ / ὅτι / an article / a preposition dropped by more than 0.2 points; across them it fell from 12.7% to 10.5% overall. Exodus 14 and 2 Kings 5 were re-read and are better, with no new over-merge. The gate passed: 0 words changed in 21,343 verses.
+
+**Not applied, kept as deployed 2026-05-30:**
+- Psalms and Jeremiah. The re-read was worse: new mid-phrase breaks, and in Psalm 50 new two-clause lines. MT↔LXX numbering divergence means no fix of the count can help them.
+- Proverbs and Daniel, the other two divergent books.
+- Ezra, Lamentations, Jonah and Micah, whose rate rose slightly.
+- Ecclesiastes, Song of Songs, Joel, Obadiah, Nahum, Haggai and Zechariah, which were unchanged or within 0.2 points.
+
+`projection_stats.json` still describes the 2026-05-30 run.
+
+**Every projected book (all but Genesis and Ruth) now opens with a note** that its line breaks are a rough projection, not checked line by line (`build_books.py` `PROJECTION_NOTE`).
+
+What remains: `project_verse` still assigns by count, not by matching words, and takes each CATSS line's clause from its first MT word. Even fixed, Genesis and Ruth run through the projection give 9.7% against 1.6% on their gold syntax. A form-matching simulation is m85's step (3).
+
 ## Honest assessment
 
 This is a **v1 substrate** in the strong sense: it's a candidate ATU partition derived

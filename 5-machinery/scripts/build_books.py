@@ -224,6 +224,17 @@ def resolve_english_path(fpath):
     return None
 
 
+# Genesis and Ruth are line-broken from a hand-annotated Greek treebank; every other book is a
+# rough projection from the Hebrew, and says so at its top (atu-method decision m85, 2026-12-02).
+GOLD_SYNTAX_BOOKS = {"genesis", "ruth"}
+PROJECTION_NOTE = (
+    '<div class="book-note">The line breaks in this book are a rough projection from the Hebrew '
+    "clause structure through the CATSS Hebrew–Greek alignment. They have not been checked "
+    "line by line, and some lines break mid-phrase. Genesis and Ruth are line-broken from a "
+    "hand-annotated Greek treebank.</div>"
+)
+
+
 def build_book(prefix, chapter_files, output_dir):
     all_chapter_html = []
     total_verses = 0
@@ -245,6 +256,9 @@ def build_book(prefix, chapter_files, output_dir):
         all_chapter_html.append(
             build_chapter_html(chapter_num, grk_verses, en_lookup)
         )
+
+    if prefix not in GOLD_SYNTAX_BOOKS:
+        all_chapter_html.insert(0, PROJECTION_NOTE)
 
     output_path = os.path.join(output_dir, f"{prefix}.html")
     os.makedirs(output_dir, exist_ok=True)

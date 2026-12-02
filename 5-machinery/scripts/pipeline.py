@@ -202,7 +202,15 @@ def tokenize_catss_mt(s):
     # Michigan-Claremont uses )(*BGDHWZX+YKLMNS#&CPQR$T,/-:.0123456789AFIOEUW".'
     # But for counting we just split on whitespace.
     toks = [t for t in s.split() if t and not all(c in '?*[]()' for c in t)]
-    return toks
+    # A token is a word only if it holds a Michigan-Claremont consonant; CATSS markers
+    # (^, ^^^, [..], digits, >) are not words and must not take an MT position (m85, 2026-12-02).
+    return [t for t in toks if MC_CONSONANT.search(t)]
+
+
+# Michigan-Claremont consonants: ) B G D H W Z X + Y K L M N S ( P C Q R & $ T, plus # as listed above.
+MC_CONSONANT = re.compile(r"[)(BGDHWZX+YKLMNSPCQR&$#T]")
+# CCAT betacode Greek letters are A-Z; a token with none is a marker (^, [36] ...), not a word.
+BETACODE_LETTER = re.compile(r"[A-Za-z]")
 
 
 def tokenize_catss_lxx(s):
@@ -217,7 +225,20 @@ def tokenize_catss_lxx(s):
     if not s:
         return []
     toks = [t for t in s.split() if t and not all(c in '?*[]()' for c in t)]
-    return toks
+    # Markers with no Greek letter were counted as words, so every later CATSS line got its
+    # Greek one word early (Exod 14:15 'EI)=PEN ^ DE\\'; 29% of CATSS verses) (m85, 2026-12-02).
+    return [t for t in toks if BETACODE_LETTER.search(t)]
+
+
+def _calibrate_tokenizers():
+    """Both poles: markers dropped, real words kept (incl. letterless-looking MT )$ 'fire')."""
+    assert tokenize_catss_lxx("EI)=PEN ^ DE\\") == ["EI)=PEN", "DE\\"]
+    assert tokenize_catss_lxx("KU/RIOS [36]") == ["KU/RIOS"]
+    assert tokenize_catss_mt(")$ [..] 1 ^^^ W/Y)MR") == [")$", "W/Y)MR"]
+    assert tokenize_catss_mt(")L") == [")L"]
+
+
+_calibrate_tokenizers()
 
 
 # ---------------------------------------------------------------------------
