@@ -23,13 +23,13 @@ retired in the 2026-06-28 repo-autonomy reorganization and no longer exists.)
   (Kraft/Tov/CCAT). This program is non-commercial → clear. The CCAT gopher source is at-risk —
   mirror early. This file recorded *"Stan to send the CATSS courtesy declaration (R. Kraft d.2023 —
   confirm current steward)"*; nothing records whether it was sent. If it is still owed, it
-  belongs in `atu-method/Pending-Decisions.md`, not here.
+  belongs in `atu-method/method-pending-decisions.md`, not here.
 
 ## Where to look
 
 | For | Go to |
 |---|---|
-| **decisions waiting on Stan** | `atu-method/Pending-Decisions.md` — this repo has no queue of its own; tag the entry *lxx* |
+| **decisions waiting on Stan** | `atu-method/method-pending-decisions.md` — this repo has no queue of its own; tag the entry *lxx* |
 | what is live, per reader | `atu-method/2-evidence/deployment-status.md` |
 | cross-corpus method | `atu-method/00-start-here.md`, `atu-method/1-method/framework.md`, `atu-method/3-implementation/substrate.md` |
 | build | `5-machinery/scripts/build_books.py`; the live layer is `data/text-files/v1.5/` (+ Brenton English) |
