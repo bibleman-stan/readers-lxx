@@ -23,7 +23,9 @@ requires separate verification against the Greek wording.
 
 This table records research leads for the earlier build. Verify the
 edition, coverage and terms before reuse. Preserve attribution and any
-required source declarations, including those for CATSS where applicable.
+required source declarations. For CATSS, preserve the Kraft/Tov/CCAT
+attribution and the user declaration requirement. The earlier review
+covered noncommercial use only. Check the terms before any further use.
 
 | Resource | Provides | License (verify) | Format | Status |
 |---|---|---|---|---|
@@ -32,8 +34,9 @@ required source declarations, including those for CATSS where applicable.
 | **CATSS parallel × BHSA** | project Hebrew syntax→Greek for Hebrew-source books (Gen, Pss, Isa…) | CATSS | alignment | the unique asset (GIGO-cautioned) |
 | **Diorisis** (820 texts, ~10M words, incl. LXX) | clean big-corpus background; permissive | CC BY 4.0 | XML / duckdb | background |
 | Stanza / odyCy | mechanical parser | open | CoNLL-U | parser |
-| **CCAT gopher** (`ccat.sas.upenn.edu/gopher/text/religion/biblical/`) | LXX morphology + the CATSS Hebrew-Greek parallel + NETS English | CATSS | text | **AT-RISK — MIRROR EARLY** |
+| **CCAT gopher** (`ccat.sas.upenn.edu/gopher/text/religion/biblical/`) | LXX morphology + the CATSS Hebrew-Greek parallel + NETS English | CATSS | text | **Historical lead, access unverified** |
 | Context-Fabric `cfabric-mcp` | lets Claude query TF corpora natively (MCP) | open | MCP | tooling (eval) |
 
-**Hard cases:** books w/ no Hebrew source (Wisdom, 2 Macc) AND outside UD-PTNK → scope out of
-v1, or accept documented model-output syntax. Poetic books (Pss/Job/Prov) = highest oversight.
+The earlier review identified particular uncertainty in poetic books
+and books outside the coverage of the Hebrew alignment or UD-PTNK.
+Report coverage for each source before drawing conclusions.
