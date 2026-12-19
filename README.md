@@ -1,23 +1,29 @@
-# readers-lxx — Septuagint (LXX) colometric reader (SUBSTRATE-FIRST; not yet started)
+# Septuagint reader
 
-Sibling to readers-tanakh / readers-gnt / readers-bofm. Part of the ATU (Atomic Thought
-Unit) colometry program. **Operated by the unified orchestrator-Claude at `C:\Users\bibleman\`.**
+[Open the reader](https://lxx-reader.com/)
 
-## STATUS: substrate-assembly phase — NO ATU/sense-line work yet
+## Edition and rebuild
 
-Per the program's hard-won lesson (the BoFM over-merge ordeal, 2026-05-27): **do not draw a
-single ATU boundary until the textual fabric reaches a parity threshold.** Fabric first;
-superstructure second. See `~/repos/atu-method/3-implementation/substrate.md` when written.
+The pages in [books](books/) preserve the existing edition. See the
+[publication list](.github/site-files.txt) for the files the site serves.
 
-LXX is the **thinnest-syntax** of the four+ corpora (no BHSA-equivalent). Its unique asset:
-CATSS word-aligns LXX↔BHS, so BHSA syntax can be **projected** onto the Greek for Hebrew-source
-books — but see the GIGO caveat (this is exactly the BoFM-Isaiah trap).
+Under [m222](https://github.com/bibleman-stan/atu-method/blob/main/method-decision-log.md),
+the five readers share a computational pipeline and documentation. Each
+automated view follows its named method on a specific edition of the text.
+Stan's hand-curated edition is separate. No old line decision automatically
+changes either one. Keep the deployed pages intact until a replacement is
+verified and approved. Earlier implementation details are available at
+Git tag `before-clean-slate-2026-12-19`.
 
-## Substrate plan (assemble + VERIFY before any colometry)
+The existing Greek edition includes an English comparison. Hebrew
+alignment can inform research on the Greek. A projected dependency
+requires separate verification against the Greek wording.
 
-Leads from the 2026-05-27 sweep — **UNVERIFIED until pulled** (confirm license/format/coverage).
-**License gate (resolved):** CATSS is non-commercial-OK + requires a user declaration + proper
-attribution (Kraft/Tov/CCAT). This program is non-commercial → clear.
+## Historical source leads
+
+This table records research leads for the earlier build. Verify the
+edition, coverage and terms before reuse. Preserve attribution and any
+required source declarations, including those for CATSS where applicable.
 
 | Resource | Provides | License (verify) | Format | Status |
 |---|---|---|---|---|
@@ -31,15 +37,3 @@ attribution (Kraft/Tov/CCAT). This program is non-commercial → clear.
 
 **Hard cases:** books w/ no Hebrew source (Wisdom, 2 Macc) AND outside UD-PTNK → scope out of
 v1, or accept documented model-output syntax. Poetic books (Pss/Job/Prov) = highest oversight.
-
-## Hybrid annotation pipeline (substrate-build → v0/v1)
-
-1. Mechanical parse (Stanza/odyCy). 2. Gold-check (UD-PTNK). 3. **Alignment-projection** (CATSS×BHSA →
-Greek) — **GIGO CAVEAT** (BoFM-Isaiah lesson): projected Hebrew structure is a *candidate*, NOT
-Greek-target gold; KJV/translation divergence means each projected break must pass the **Greek**
-bidirectional ATU test. 4. LLM (Claude) adjudication only (never parse from scratch); per-token
-provenance + confidence. The syntactic substrate is explicitly HYBRID (hand/projected/model) —
-document the epistemic status per book.
-
-## Methodology
-Cross-corpus canon: `~/repos/atu-method/docs/`. Container, not Originator; fabric quality bounds claims.
