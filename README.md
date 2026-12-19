@@ -7,8 +7,7 @@
 The pages in [books](books/) preserve the existing edition. See the
 [publication list](.github/site-files.txt) for the files the site serves.
 
-Under [m222](https://github.com/bibleman-stan/atu-method/blob/main/method-decision-log.md),
-the five readers share a computational pipeline and documentation. Each
+The five readers share a computational pipeline and documentation. Each
 automated view follows its named method on a specific edition of the text.
 Stan's hand-curated edition is separate. No old line decision automatically
 changes either one. Keep the deployed pages intact until a replacement is
