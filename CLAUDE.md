@@ -1,44 +1,55 @@
-# Septuagint (LXX) Reader — Claude Code Instructions
+# Septuagint reader: Claude Code instructions
 
-**Work here. Do not hand off.** (Until 2026-11-30 this file told sessions to hand
-off to a user-home orchestrator at `C:\Users\bibleman\`; that orchestrator was
-retired in the 2026-06-28 repo-autonomy reorganization and no longer exists.)
+lxx-reader.com shows the Greek Old Testament divided into lines, with Brenton's English.
 
-**STATUS: FROZEN as deployed** (Stan, 2026-12-01, atu-method m59: *"freeze them as deployed"*). lxx-reader.com keeps serving; development stops. The site is **live with v1.5 ATU lines** for the whole Protestant OT — Genesis + Ruth on gold syntax (UD_Ancient_Greek-PTNK, `f201d06`, 2026-05-29) and Exodus–Malachi (37 books) on **silver Hebrew-projection** (BHSA→CATSS→Greek, `b655507`, 2026-05-30), which stays unreviewed while frozen — exactly the "candidate, not gold" case the GIGO guardrail below describes. Unfreezing is a new decision. Live state: `atu-method/2-evidence/deployment-status.md`. *(Superseded status line, kept for the record: "substrate-assembly phase. NO ATU/sense-line work until the Greek textual fabric reaches parity".)*
+## What governs the work
 
-**Substrate ACQUIRED 2026-05-27 (PARTIAL):** `CenterBLC/LXX` = full Rahlfs-1935 **gold morphology** in Text-Fabric; `UD_Ancient_Greek-PTNK` = **gold syntax for Genesis+Ruth ONLY** (the only LXX syntax treebank in existence); UD-Greek PROIEL/Perseus (calibration). Plus **CATSS mirrored** (lxxmorph 67 files + LXX↔MT parallel 51 files) from the at-risk 1994 server. All at `readers-lxx/private/substrate/` (this repo's gitignored folder — relocated 2026-05-27 from the shared `biblical-corpora/` container, "each project gets its intuitive data"). So LXX = gold morph corpus-wide, gold *syntax* only for a sample — between BoFM (none) and Vulgate (full gold). Inventories: `3-project/SUBSTRATE-INVENTORY.md` + `4-process/TOOLING-TEXTFABRIC.md`.
+- **One plan covers all five readers** (Stan, 2026-12-19, m222): `atu-nlp-wiki/admin/rebuild-plan.md`. What still holds
+  from earlier rulings is in `atu-nlp-wiki/admin/rulings-in-force.md`.
+- **The pages now online stay as they are** until a replacement is checked and Stan approves it.
+- **The old line rules, overrides, holds and adjudications govern nothing in the rebuild.** The old programs stay only
+  where the online edition needs them.
+- The rebuild has two products: automated layers, each a named, published method run by a program on one fixed text, and
+  Stan's edition, made by hand. No program fills in, corrects or scores Stan's edition.
+- **Everything that stays has to be justified,** and a change carries its documentation with it.
 
-- What this is: a colometric ATU reading edition of the Septuagint. Sibling to
-  readers-tanakh/gnt/bofm/vulgate.
-- Substrate plan + resource inventory + the hybrid pipeline: `README.md`.
-- LXX is the **thinnest-syntax** corpus (no BHSA-equivalent). Its unique asset: CATSS word-aligns
-  LXX↔BHS, so BHSA syntax can be **projected** onto the Greek for Hebrew-source books — but that
-  projection is the GIGO trap below, not gold.
-- The method is a **Container, not an Originator** — it organizes what the fabric supports;
-  fabric quality bounds the claims.
-- GIGO guardrail (BoFM-2026-05-27 lesson): a source-language-anchored projection (CATSS×BHSA →
-  Greek) is a candidate, NOT target gold; validate each projected break on the Greek
-  bidirectional ATU test.
-- License gate: CATSS is non-commercial-OK + requires a user declaration + attribution
-  (Kraft/Tov/CCAT). This program is non-commercial → clear. The CCAT gopher source is at-risk —
-  mirror early. This file recorded *"Stan to send the CATSS courtesy declaration (R. Kraft d.2023 —
-  confirm current steward)"*; nothing records whether it was sent. If it is still owed, it
-  belongs in `atu-method/method-pending-decisions.md`, not here.
+## Who does what
 
-## Where to look
-
-| For | Go to |
+| Who | Does |
 |---|---|
-| **decisions waiting on Stan** | `atu-method/method-pending-decisions.md` — this repo has no queue of its own; tag the entry *lxx* |
-| what is live, per reader | `atu-method/2-evidence/deployment-status.md` |
-| cross-corpus method | `atu-method/00-start-here.md`, `atu-method/1-method/framework.md`, `atu-method/3-implementation/substrate.md` |
-| build | `5-machinery/scripts/build_books.py`; the live layer is `data/text-files/v1.5/` (+ Brenton English) |
-| deploy | GitHub Actions publishes only the paths in `.github/site-files.txt` (since 2026-11-30) |
-| projection provenance (README + stats) and the Genesis/Ruth projection kept as the comparison against gold — Exodus–Malachi was promoted to `data/text-files/v1.5/grk/` (2026-12-01) | `2-evidence/projection-v1/` |
+| **This repo** | the website: pages, display, what gets published |
+| **CodPipe** (Codex, `atu-pipeline`) | the computing: checking editions, word numbers, parses, Text-Fabric, layers |
+| **ClWiki** (`atu-nlp-wiki`) | research, how results are evaluated, the plan |
+| **ClAM** (`atu-method`) | advice on method and source; decisions, open and made |
+| **CodAM** (Codex) | leads the clean-up, challenges designs |
 
-**No commit gate exists in this repo** — no pre-commit hook. The one validator, `validate_tf.py` (a Text-Fabric build check), runs only by hand.
+A display fault is fixed here. A fault in the data goes to CodPipe. Never change the words
+or a supplied division to repair the display.
 
-## History
+Still open for this reader: which methods fit it, and the parts no treebank covers.
 
-A hand-off stub from 2026-05-27 until 2026-11-30, rewritten under atu-method
-decision m17. Substrate and guardrail text above is unchanged.
+## The edition now online
+
+| What | Where |
+|---|---|
+| Greek lines; Brenton's English | `data/text-files/v1.5/grk/`, `data/text-files/v1.5/eng-brenton/` |
+| makes those line files | `5-machinery/scripts/build_content.py` |
+| turns them into pages | `5-machinery/scripts/build_books.py`, which writes `books/` |
+| what gets published | `.github/site-files.txt`; a file the site needs must be on it |
+| where the lines of Exodus to Malachi came from | `2-evidence/projection-v1/` |
+| sources and their terms | `README.md`, `3-project/SUBSTRATE-INVENTORY.md` |
+
+Genesis and Ruth rest on a hand-made Greek treebank. The other 37 books were divided by carrying Hebrew syntax over to
+the Greek, and their divisions have not been checked as Greek. Say so wherever the method is described. Hebrew syntax
+carried over is a lead, never proof about the Greek.
+
+## Rules
+
+- **This repository is public.** Commit only what may be given out. Restricted sources stay in `private/`, which is not committed. Keep every license, credit and source declaration.
+- Before a push, look at every commit it would send and what it changes on the site. After it, compare the live page with what you meant to publish.
+- Remove an old program only after checking what calls it. Never delete untracked or private files in a clean-up.
+- **CATSS** may be used for noncommercial work only, with credit to Kraft, Tov and CCAT, and it requires a signed user declaration. Stan confirmed on 2026-12-19 that it was sent.
+- This repo has no commit hook. Check the built pages by hand before a push. The site keeps copies in the browser (`sw.js`), so look at it both fresh and as a returning visitor.
+- Never `--no-verify` without Stan saying so.
+- The words on the site are for readers: no internal terms such as "gold", "v1.5" or "substrate".
+- Before acting on a decision made in another repo, read it there. Open decisions: `atu-method/method-pending-decisions.md`; made: `atu-method/method-decision-log.md`.
